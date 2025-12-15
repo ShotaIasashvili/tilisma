@@ -1,0 +1,363 @@
+.menu-management {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #E3C689;
+  margin: 0 0 0.5rem;
+}
+
+.page-header p {
+  color: rgba(249, 248, 244, 0.6);
+  margin: 0;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #E3C689, #D4B483);
+  border: none;
+  border-radius: 8px;
+  color: #0A2E30;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(227, 198, 137, 0.3);
+}
+
+/* Filters */
+.menu-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(227, 198, 137, 0.2);
+  border-radius: 10px;
+  color: rgba(249, 248, 244, 0.5);
+}
+
+.search-box input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #F9F8F4;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: rgba(249, 248, 244, 0.4);
+}
+
+.category-filter {
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(227, 198, 137, 0.2);
+  border-radius: 10px;
+  color: #F9F8F4;
+  font-size: 0.95rem;
+  cursor: pointer;
+  min-width: 180px;
+}
+
+.category-filter option {
+  background: #0A2E30;
+  color: #F9F8F4;
+}
+
+/* Table */
+.menu-table-wrapper {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(227, 198, 137, 0.15);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.menu-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.menu-table th,
+.menu-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(227, 198, 137, 0.1);
+}
+
+.menu-table th {
+  background: rgba(227, 198, 137, 0.08);
+  color: #E3C689;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.menu-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.menu-table td {
+  color: rgba(249, 248, 244, 0.8);
+  font-size: 0.9rem;
+}
+
+.item-name strong {
+  display: block;
+  color: #F9F8F4;
+  margin-bottom: 0.25rem;
+}
+
+.item-desc {
+  font-size: 0.8rem;
+  color: rgba(249, 248, 244, 0.5);
+}
+
+.price-cell {
+  font-weight: 600;
+  color: #22c55e !important;
+}
+
+.loading-cell,
+.empty-cell {
+  text-align: center;
+  padding: 3rem !important;
+  color: rgba(249, 248, 244, 0.5);
+}
+
+.action-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-btns button {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.edit-btn {
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.edit-btn:hover {
+  background: rgba(59, 130, 246, 0.3);
+}
+
+.action-btns .delete-btn {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.action-btns .delete-btn:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 2rem;
+}
+
+.modal {
+  background: #0d3a3c;
+  border: 1px solid rgba(227, 198, 137, 0.3);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(227, 198, 137, 0.15);
+}
+
+.modal-header h2 {
+  font-family: 'Playfair Display', serif;
+  color: #E3C689;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 8px;
+  color: rgba(249, 248, 244, 0.6);
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  color: #E3C689;
+  background: rgba(227, 198, 137, 0.1);
+}
+
+.modal-form {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  color: #E3C689;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(227, 198, 137, 0.2);
+  border-radius: 8px;
+  color: #F9F8F4;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #E3C689;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(249, 248, 244, 0.4);
+}
+
+.form-group select option {
+  background: #0A2E30;
+  color: #F9F8F4;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.modal-actions .cancel-btn {
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: rgba(249, 248, 244, 0.7);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-actions .cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #F9F8F4;
+}
+
+.save-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #E3C689, #D4B483);
+  border: none;
+  border-radius: 8px;
+  color: #0A2E30;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.save-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 20px rgba(227, 198, 137, 0.3);
+}
+
+@media (max-width: 768px) {
+  .menu-filters {
+    flex-direction: column;
+  }
+  
+  .category-filter {
+    width: 100%;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .menu-table-wrapper {
+    overflow-x: auto;
+  }
+  
+  .menu-table {
+    min-width: 700px;
+  }
+}

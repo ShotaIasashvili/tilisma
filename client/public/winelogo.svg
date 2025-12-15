@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="wineGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E3C689"/>
+      <stop offset="100%" style="stop-color:#D4B483"/>
+    </linearGradient>
+    <linearGradient id="wineRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#722F37"/>
+      <stop offset="100%" style="stop-color:#4A1C1C"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Wine Grapes Cluster -->
+  <g transform="translate(100, 85)">
+    <!-- Top grapes -->
+    <circle cx="0" cy="-20" r="15" fill="url(#wineRed)"/>
+    
+    <!-- Middle row -->
+    <circle cx="-18" cy="0" r="15" fill="url(#wineRed)"/>
+    <circle cx="18" cy="0" r="15" fill="url(#wineRed)"/>
+    
+    <!-- Bottom row -->
+    <circle cx="-30" cy="20" r="15" fill="url(#wineRed)"/>
+    <circle cx="0" cy="25" r="15" fill="url(#wineRed)"/>
+    <circle cx="30" cy="20" r="15" fill="url(#wineRed)"/>
+    
+    <!-- More grapes -->
+    <circle cx="-15" cy="45" r="12" fill="url(#wineRed)"/>
+    <circle cx="15" cy="45" r="12" fill="url(#wineRed)"/>
+    <circle cx="0" cy="55" r="10" fill="url(#wineRed)"/>
+  </g>
+  
+  <!-- Vine Stem -->
+  <path d="M100 25 Q95 35 100 45" stroke="url(#wineGold)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  
+  <!-- Leaves -->
+  <path d="M100 35 Q80 25 70 40 Q75 50 85 45 Q90 40 100 35" fill="url(#wineGold)" opacity="0.9"/>
+  <path d="M100 35 Q120 25 130 40 Q125 50 115 45 Q110 40 100 35" fill="url(#wineGold)" opacity="0.9"/>
+  
+  <!-- Text -->
+  <text x="100" y="170" text-anchor="middle" fill="url(#wineGold)" font-family="serif" font-size="18" font-weight="bold" letter-spacing="3">VÍNO</text>
+  <text x="100" y="188" text-anchor="middle" fill="url(#wineGold)" font-family="sans-serif" font-size="10" letter-spacing="2" opacity="0.8">& NÁPOJE</text>
+</svg>
