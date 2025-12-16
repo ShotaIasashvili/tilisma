@@ -1,13 +1,16 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { MenuCard } from '../MenuCard/MenuCard';
 import { menuData, categories } from '../../data/menu';
 import './Menu.css';
 
 export function Menu() {
   const [activeCategory, setActiveCategory] = useState('pizza');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const categoryRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(true);
 
@@ -15,9 +18,26 @@ export function Menu() {
     !['vino', 'pivo', 'nealko'].includes(c.slug)
   );
 
-  const filteredItems = menuData.filter(
-    item => item.category_slug === activeCategory
-  );
+  // Live search filtering with debounce effect built into useMemo
+  const searchResults = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    
+    const query = searchQuery.toLowerCase().trim();
+    return menuData.filter(item => {
+      const nameMatch = item.name.toLowerCase().includes(query);
+      const descMatch = item.description?.toLowerCase().includes(query);
+      const categoryMatch = categories
+        .find(c => c.slug === item.category_slug)
+        ?.name.toLowerCase().includes(query);
+      return nameMatch || descMatch || categoryMatch;
+    });
+  }, [searchQuery]);
+
+  const isSearching = searchQuery.trim().length > 0;
+
+  const filteredItems = isSearching 
+    ? searchResults 
+    : menuData.filter(item => item.category_slug === activeCategory);
 
   const handleScroll = () => {
     if (categoryRef.current) {
@@ -36,6 +56,28 @@ export function Menu() {
       });
     }
   };
+
+  const clearSearch = () => {
+    setSearchQuery('');
+    searchInputRef.current?.focus();
+  };
+
+  // Keyboard shortcut: Ctrl+K or / to focus search
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey && e.key === 'k') || (e.key === '/' && !isSearchFocused)) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+      if (e.key === 'Escape' && isSearchFocused) {
+        setSearchQuery('');
+        searchInputRef.current?.blur();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isSearchFocused]);
 
   useEffect(() => {
     handleScroll();
@@ -60,57 +102,118 @@ export function Menu() {
           </div>
         </motion.div>
 
-        <div className="category-nav-wrapper">
-          <AnimatePresence>
-            {showLeftArrow && (
-              <motion.button
-                className="category-arrow left"
-                onClick={() => scroll('left')}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-              >
-                <ChevronLeft size={24} />
-              </motion.button>
-            )}
-          </AnimatePresence>
-
-          <div 
-            className="category-nav" 
-            ref={categoryRef}
-            onScroll={handleScroll}
-          >
-            {foodCategories.map((category) => (
-              <motion.button
-                key={category.slug}
-                className={`category-btn ${activeCategory === category.slug ? 'active' : ''}`}
-                onClick={() => setActiveCategory(category.slug)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {category.name}
-              </motion.button>
-            ))}
+        {/* Live Search */}
+        <motion.div 
+          className={`menu-search ${isSearchFocused ? 'focused' : ''}`}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <div className="search-input-wrapper">
+            <Search className="search-icon" size={20} />
+            <input
+              ref={searchInputRef}
+              type="text"
+              className="search-input"
+              placeholder="Hľadať jedlo... (Ctrl+K)"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setIsSearchFocused(false)}
+            />
+            <AnimatePresence>
+              {searchQuery && (
+                <motion.button
+                  className="search-clear"
+                  onClick={clearSearch}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.15 }}
+                >
+                  <X size={18} />
+                </motion.button>
+              )}
+            </AnimatePresence>
           </div>
+          {isSearching && (
+            <motion.div 
+              className="search-results-info"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              {searchResults.length === 0 ? (
+                <span>Žiadne výsledky pre "{searchQuery}"</span>
+              ) : (
+                <span>Nájdených {searchResults.length} {searchResults.length === 1 ? 'položka' : searchResults.length < 5 ? 'položky' : 'položiek'}</span>
+              )}
+            </motion.div>
+          )}
+        </motion.div>
 
-          <AnimatePresence>
-            {showRightArrow && (
-              <motion.button
-                className="category-arrow right"
-                onClick={() => scroll('right')}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
+        {/* Category Navigation - Hidden when searching */}
+        <AnimatePresence>
+          {!isSearching && (
+            <motion.div 
+              className="category-nav-wrapper"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <AnimatePresence>
+                {showLeftArrow && (
+                  <motion.button
+                    className="category-arrow left"
+                    onClick={() => scroll('left')}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <ChevronLeft size={24} />
+                  </motion.button>
+                )}
+              </AnimatePresence>
+
+              <div 
+                className="category-nav" 
+                ref={categoryRef}
+                onScroll={handleScroll}
               >
-                <ChevronRight size={24} />
-              </motion.button>
-            )}
-          </AnimatePresence>
-        </div>
+                {foodCategories.map((category) => (
+                  <motion.button
+                    key={category.slug}
+                    className={`category-btn ${activeCategory === category.slug ? 'active' : ''}`}
+                    onClick={() => setActiveCategory(category.slug)}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    {category.name}
+                  </motion.button>
+                ))}
+              </div>
+
+              <AnimatePresence>
+                {showRightArrow && (
+                  <motion.button
+                    className="category-arrow right"
+                    onClick={() => scroll('right')}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <ChevronRight size={24} />
+                  </motion.button>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeCategory}
+            key={isSearching ? `search-${searchQuery}` : activeCategory}
             className="menu-grid"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

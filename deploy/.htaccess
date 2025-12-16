@@ -1,0 +1,36 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # API Routes - Route to PHP files
+  RewriteRule ^api/admin/login$ api/admin/login.php [L,QSA]
+  RewriteRule ^api/admin/verify$ api/admin/verify.php [L,QSA]
+  RewriteRule ^api/admin/stats$ api/admin/stats.php [L,QSA]
+  RewriteRule ^api/admin/upload$ api/admin/upload.php [L,QSA]
+  RewriteRule ^api/admin/menu/?(.*)$ api/admin/menu.php?id=$1 [L,QSA]
+  RewriteRule ^api/admin/categories/?(.*)$ api/admin/categories.php?id=$1 [L,QSA]
+  RewriteRule ^api/admin/orders/?(.*)$ api/admin/orders.php?id=$1 [L,QSA]
+  RewriteRule ^api/menu$ api/menu.php [L,QSA]
+  RewriteRule ^api/categories$ api/categories.php [L,QSA]
+  RewriteRule ^api/orders$ api/orders.php [L,QSA]
+  
+  # Don't rewrite files or directories
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  
+  # SPA - Rewrite everything else to index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Enable CORS
+<IfModule mod_headers.c>
+  Header set Access-Control-Allow-Origin "*"
+  Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+  Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
+# PHP settings
+<IfModule mod_php.c>
+  php_value upload_max_filesize 10M
+  php_value post_max_size 10M
+</IfModule>

@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import './Categories.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 interface Category {
   id: number;
@@ -35,7 +35,7 @@ export function Categories() {
     setLoading(true);
     try {
       const token = localStorage.getItem('adminToken');
-      const response = await fetch(`${API_URL}/api/admin/categories`, {
+      const response = await fetch(`${API_URL}/api/admin/categories.php`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await response.json();
@@ -95,8 +95,8 @@ export function Categories() {
     try {
       const token = localStorage.getItem('adminToken');
       const url = editingCategory 
-        ? `${API_URL}/api/admin/categories/${editingCategory.id}`
-        : `${API_URL}/api/admin/categories`;
+        ? `${API_URL}/api/admin/categories.php?id=${editingCategory.id}`
+        : `${API_URL}/api/admin/categories.php`;
       
       await fetch(url, {
         method: editingCategory ? 'PUT' : 'POST',
@@ -119,7 +119,7 @@ export function Categories() {
     
     try {
       const token = localStorage.getItem('adminToken');
-      await fetch(`${API_URL}/api/admin/categories/${id}`, {
+      await fetch(`${API_URL}/api/admin/categories.php?id=${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });

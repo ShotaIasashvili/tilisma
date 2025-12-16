@@ -1,0 +1,152 @@
+====================================================
+TILISMA - HOSTINGER DEPLOYMENT GUIDE (Same Domain)
+====================================================
+
+Your website will be at: https://yourdomain.com
+Your API will be at: https://yourdomain.com/api
+
+====================================================
+FOLDER STRUCTURE TO UPLOAD
+====================================================
+
+📁 public_html/                    ← Hostinger root folder
+│
+├── index.html                     ← Main website
+├── assets/                        ← CSS & JavaScript
+│   ├── index-*.css
+│   └── index-*.js
+│
+├── uploads/                       ← Image uploads folder
+│   └── (empty, will store uploaded images)
+│
+└── api/                           ← Backend API
+    ├── index.js                   ← Main server file
+    ├── db.js                      ← Database connection
+    ├── complete_database.sql      ← Database import file
+    ├── package.json               ← Node.js dependencies
+    └── .env                       ← Environment variables (create from .env.example)
+
+====================================================
+STEP-BY-STEP DEPLOYMENT
+====================================================
+
+STEP 1: UPLOAD FILES
+--------------------
+1. Login to Hostinger hPanel
+2. Go to File Manager → public_html
+3. Upload all files from the "deploy" folder
+4. Keep the same folder structure
+
+STEP 2: SETUP DATABASE
+----------------------
+1. Go to hPanel → Databases → MySQL Databases
+2. Create a new database (e.g., "tilisma")
+3. Note the database name, username, password
+4. Go to phpMyAdmin
+5. Select your database
+6. Click "Import" → Choose "api/complete_database.sql"
+7. Click "Go" to import all tables and menu items
+
+STEP 3: CONFIGURE .ENV
+----------------------
+1. Go to File Manager → public_html/api
+2. Rename .env.example to .env
+3. Edit .env with your Hostinger database credentials:
+
+   DB_HOST=localhost
+   DB_USER=u123456789_tilisma      ← Your Hostinger DB username
+   DB_PASSWORD=YourDbPassword123    ← Your Hostinger DB password
+   DB_NAME=u123456789_tilisma       ← Your Hostinger DB name
+   JWT_SECRET=change-this-to-random-string
+   PORT=3001
+
+STEP 4: SETUP NODE.JS (if VPS)
+------------------------------
+If you have Hostinger VPS:
+1. SSH into your server
+2. cd /var/www/html/api (or your path)
+3. npm install
+4. Setup PM2 to keep server running:
+   npm install -g pm2
+   pm2 start index.js --name tilisma
+   pm2 save
+   pm2 startup
+
+STEP 5: CONFIGURE .HTACCESS
+---------------------------
+Create .htaccess in public_html with:
+
+# Route API requests to Node.js backend
+RewriteEngine On
+
+# Don't rewrite existing files/folders
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Proxy API requests
+RewriteRule ^api/(.*)$ http://localhost:3001/api/$1 [P,L]
+
+# SPA routing - send all other requests to index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]
+
+====================================================
+HOSTINGER HOSTING OPTIONS
+====================================================
+
+OPTION A: VPS Hosting (Recommended)
+- Full Node.js support
+- Run backend on same server
+- ~$5-10/month
+
+OPTION B: Shared Hosting (Limited)
+- No direct Node.js support
+- Would need external backend hosting
+- Use Railway/Render for free backend
+
+OPTION C: Hostinger Cloud Hosting
+- Has Node.js support
+- Good middle ground
+
+====================================================
+QUICK CHECK: Do you have Node.js support?
+====================================================
+Go to hPanel → Advanced → Node.js
+
+If you see Node.js section: ✅ You can host everything together
+If you don't see it: ❌ Need VPS or external backend hosting
+
+====================================================
+AFTER DEPLOYMENT
+====================================================
+
+Website: https://yourdomain.com
+Admin Panel: https://yourdomain.com/admin
+Admin Login: admin / tilisma2024
+
+Test these URLs work:
+- https://yourdomain.com (homepage)
+- https://yourdomain.com/api/menu (should return JSON)
+- https://yourdomain.com/admin (admin login page)
+
+====================================================
+TROUBLESHOOTING
+====================================================
+
+Menu items not loading?
+→ Check database import was successful
+→ Check .env database credentials
+
+Admin login not working?
+→ Run this SQL in phpMyAdmin:
+INSERT INTO admin_users (username, password) VALUES
+('admin', '$2a$10$rQnM1qKMHJ5xzGKPLJzPxuWbNqZxZxZxZxZxZxZxZxZxZxZxZxZxZ');
+
+API returning 500 errors?
+→ Check Node.js is running
+→ Check .env file exists and has correct values
+
+Images not uploading?
+→ Make sure /uploads folder exists and is writable
+→ chmod 755 uploads (on Linux/VPS)

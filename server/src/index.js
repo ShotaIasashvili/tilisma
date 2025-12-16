@@ -3,19 +3,142 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import multer from 'multer';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
 import pool from './db.js';
 
 dotenv.config();
+
+// Get directory name in ES modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 const JWT_SECRET = process.env.JWT_SECRET || 'tilisma-secret-key-2024';
 
-// Admin credentials (in production, store in database)
-const ADMIN_USER = {
-  username: 'admin',
-  password: bcrypt.hashSync('tilisma2024', 10)
+// Create uploads directory if it doesn't exist
+const uploadsDir = path.join(__dirname, '../../client/public/uploads');
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
+// Configure multer for image uploads
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, uploadsDir);
+  },
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    const ext = path.extname(file.originalname);
+    cb(null, `menu-${uniqueSuffix}${ext}`);
+  }
+});
+
+const fileFilter = (req, file, cb) => {
+  const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+  if (allowedTypes.includes(file.mimetype)) {
+    cb(null, true);
+  } else {
+    cb(new Error('Invalid file type. Only JPEG, PNG and WebP allowed.'), false);
+  }
 };
+
+const upload = multer({ 
+  storage,
+  fileFilter,
+  limits: { fileSize: 5 * 1024 * 1024 } // 5MB max
+});
+
+// Admin credentials from environment variables (with fallback for development)
+const ADMIN_USER = {
+  username: process.env.ADMIN_USERNAME || 'admin',
+  password: bcrypt.hashSync(process.env.ADMIN_PASSWORD || 'tilisma2024', 10)
+};
+
+// Simple rate limiting for login attempts
+const loginAttempts = new Map();
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  const attempts = loginAttempts.get(ip) || { count: 0, firstAttempt: now };
+  
+  if (now - attempts.firstAttempt > LOGIN_WINDOW_MS) {
+    loginAttempts.set(ip, { count: 1, firstAttempt: now });
+    return true;
+  }
+  
+  if (attempts.count >= MAX_LOGIN_ATTEMPTS) {
+    return false;
+  }
+  
+  attempts.count++;
+  loginAttempts.set(ip, attempts);
+  return true;
+}
+
+// Input validation helpers
+function validateOrder(data) {
+  const errors = [];
+  
+  if (!data.items || !Array.isArray(data.items) || data.items.length === 0) {
+    errors.push('Items are required and must be a non-empty array');
+  }
+  
+  if (typeof data.total !== 'number' || data.total <= 0) {
+    errors.push('Total must be a positive number');
+  }
+  
+  if (!data.customer_name || data.customer_name.trim().length < 2) {
+    errors.push('Customer name is required (min 2 characters)');
+  }
+  
+  if (!data.customer_phone || !/^[+]?[0-9\s-]{8,}$/.test(data.customer_phone)) {
+    errors.push('Valid phone number is required');
+  }
+  
+  if (!['whatsapp', 'glovo', 'pickup'].includes(data.order_type)) {
+    errors.push('Order type must be whatsapp, glovo, or pickup');
+  }
+  
+  return errors;
+}
+
+function validateMenuItem(data) {
+  const errors = [];
+  
+  if (!data.name || data.name.trim().length < 2) {
+    errors.push('Name is required (min 2 characters)');
+  }
+  
+  if (typeof data.price !== 'number' || data.price <= 0) {
+    errors.push('Price must be a positive number');
+  }
+  
+  if (!data.category_id) {
+    errors.push('Category is required');
+  }
+  
+  return errors;
+}
+
+function validateCategory(data) {
+  const errors = [];
+  
+  if (!data.name || data.name.trim().length < 2) {
+    errors.push('Name is required (min 2 characters)');
+  }
+  
+  if (!data.slug || !/^[a-z0-9-]+$/.test(data.slug)) {
+    errors.push('Slug must contain only lowercase letters, numbers, and hyphens');
+  }
+  
+  return errors;
+}
 
 app.use(cors());
 app.use(express.json());
@@ -38,9 +161,19 @@ const authenticateToken = (req, res, next) => {
   });
 };
 
-// Admin login
+// Admin login with rate limiting
 app.post('/api/admin/login', async (req, res) => {
+  const clientIP = req.ip || req.connection.remoteAddress;
+  
+  if (!checkRateLimit(clientIP)) {
+    return res.status(429).json({ error: 'Too many login attempts. Please try again later.' });
+  }
+  
   const { username, password } = req.body;
+  
+  if (!username || !password) {
+    return res.status(400).json({ error: 'Username and password are required' });
+  }
   
   if (username !== ADMIN_USER.username) {
     return res.status(401).json({ error: 'Invalid credentials' });
@@ -50,6 +183,9 @@ app.post('/api/admin/login', async (req, res) => {
   if (!validPassword) {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
+  
+  // Reset rate limit on successful login
+  loginAttempts.delete(clientIP);
   
   const token = jwt.sign({ username }, JWT_SECRET, { expiresIn: '24h' });
   res.json({ token, username });
@@ -103,25 +239,31 @@ app.get('/api/menu/category/:slug', async (req, res) => {
   }
 });
 
-// Create order
+// Create order with validation
 app.post('/api/orders', async (req, res) => {
   try {
     const { items, total, customer_name, customer_phone, order_type } = req.body;
     
+    // Validate input
+    const errors = validateOrder(req.body);
+    if (errors.length > 0) {
+      return res.status(400).json({ success: false, errors });
+    }
+    
     const [result] = await pool.query(
       'INSERT INTO orders (items, total, customer_name, customer_phone, order_type, status) VALUES (?, ?, ?, ?, ?, ?)',
-      [JSON.stringify(items), total, customer_name, customer_phone, order_type, 'pending']
+      [JSON.stringify(items), total, customer_name.trim(), customer_phone.trim(), order_type, 'pending']
     );
     
     res.json({ success: true, orderId: result.insertId });
   } catch (error) {
     console.error('Error creating order:', error);
-    res.json({ success: true, message: 'Order received' });
+    res.status(500).json({ success: false, error: 'Failed to create order' });
   }
 });
 
-// Get orders (admin)
-app.get('/api/orders', async (req, res) => {
+// Get orders (admin only - protected)
+app.get('/api/orders', authenticateToken, async (req, res) => {
   try {
     const [rows] = await pool.query('SELECT * FROM orders ORDER BY created_at DESC');
     res.json(rows);
@@ -174,14 +316,57 @@ app.get('/api/admin/menu', authenticateToken, async (req, res) => {
   }
 });
 
-// Create menu item (admin)
+// Upload image (admin)
+app.post('/api/admin/upload', authenticateToken, upload.single('image'), (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ error: 'No file uploaded' });
+    }
+    
+    const imageUrl = `/uploads/${req.file.filename}`;
+    res.json({ success: true, url: imageUrl });
+  } catch (error) {
+    console.error('Error uploading file:', error);
+    res.status(500).json({ error: 'Failed to upload file' });
+  }
+});
+
+// Delete uploaded image (admin)
+app.delete('/api/admin/upload', authenticateToken, async (req, res) => {
+  try {
+    const { url } = req.body;
+    if (!url || !url.startsWith('/uploads/')) {
+      return res.status(400).json({ error: 'Invalid image URL' });
+    }
+    
+    const filename = url.replace('/uploads/', '');
+    const filepath = path.join(uploadsDir, filename);
+    
+    if (fs.existsSync(filepath)) {
+      fs.unlinkSync(filepath);
+    }
+    
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Error deleting file:', error);
+    res.status(500).json({ error: 'Failed to delete file' });
+  }
+});
+
+// Create menu item (admin) with validation
 app.post('/api/admin/menu', authenticateToken, async (req, res) => {
   try {
     const { name, weight, price, description, allergens, category_id, image } = req.body;
     
+    // Validate input
+    const errors = validateMenuItem(req.body);
+    if (errors.length > 0) {
+      return res.status(400).json({ success: false, errors });
+    }
+    
     const [result] = await pool.query(
       'INSERT INTO menu_items (name, weight, price, description, allergens, category_id, image) VALUES (?, ?, ?, ?, ?, ?, ?)',
-      [name, weight, price, description, allergens, category_id, image || '']
+      [name.trim(), weight || '', price, description || '', allergens || '', category_id, image || '']
     );
     
     res.json({ success: true, id: result.insertId });
@@ -231,14 +416,26 @@ app.get('/api/admin/categories', authenticateToken, async (req, res) => {
   }
 });
 
-// Create category (admin)
+// Create category (admin) with validation
 app.post('/api/admin/categories', authenticateToken, async (req, res) => {
   try {
     const { name, slug, sort_order } = req.body;
     
+    // Validate input
+    const errors = validateCategory(req.body);
+    if (errors.length > 0) {
+      return res.status(400).json({ success: false, errors });
+    }
+    
+    // Check for duplicate slug
+    const [existing] = await pool.query('SELECT id FROM categories WHERE slug = ?', [slug]);
+    if (existing.length > 0) {
+      return res.status(400).json({ success: false, errors: ['Category with this slug already exists'] });
+    }
+    
     const [result] = await pool.query(
       'INSERT INTO categories (name, slug, sort_order) VALUES (?, ?, ?)',
-      [name, slug, sort_order || 99]
+      [name.trim(), slug.toLowerCase(), sort_order || 99]
     );
     
     res.json({ success: true, id: result.insertId });

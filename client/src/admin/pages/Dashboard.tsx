@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import './Dashboard.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 interface Stats {
   totalOrders: number;
@@ -27,7 +27,7 @@ export function Dashboard() {
     setLoading(true);
     try {
       const token = localStorage.getItem('adminToken');
-      const response = await fetch(`${API_URL}/api/admin/stats`, {
+      const response = await fetch(`${API_URL}/api/admin/stats.php`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await response.json();

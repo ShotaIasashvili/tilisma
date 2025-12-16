@@ -1,6 +1,6 @@
 import type { MenuItem, Category } from '../types';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+const API_URL = import.meta.env.VITE_API_URL || '/api';
 
 export const menuData: MenuItem[] = [
   // Pizza
@@ -106,7 +106,7 @@ export const categories: Category[] = [
 
 export async function fetchMenu(): Promise<MenuItem[]> {
   try {
-    const response = await fetch(`${API_URL}/menu`);
+    const response = await fetch(`${API_URL}/menu.php`);
     if (!response.ok) throw new Error('Failed to fetch menu');
     return await response.json();
   } catch {
@@ -116,7 +116,7 @@ export async function fetchMenu(): Promise<MenuItem[]> {
 
 export async function fetchCategories(): Promise<Category[]> {
   try {
-    const response = await fetch(`${API_URL}/categories`);
+    const response = await fetch(`${API_URL}/categories.php`);
     if (!response.ok) throw new Error('Failed to fetch categories');
     return await response.json();
   } catch {

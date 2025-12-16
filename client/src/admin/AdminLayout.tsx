@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import './AdminLayout.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 export function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -20,28 +20,28 @@ export function AdminLayout() {
   useEffect(() => {
     const token = localStorage.getItem('adminToken');
     if (!token) {
-      navigate('/admin');
+      navigate('/admin/login');
       return;
     }
 
     // Verify token
-    fetch(`${API_URL}/api/admin/verify`, {
+    fetch(`${API_URL}/api/admin/verify.php`, {
       headers: { Authorization: `Bearer ${token}` }
     }).then(res => {
       if (!res.ok) {
         localStorage.removeItem('adminToken');
         localStorage.removeItem('adminUser');
-        navigate('/admin');
+        navigate('/admin/login');
       }
     }).catch(() => {
-      navigate('/admin');
+      navigate('/admin/login');
     });
   }, [navigate]);
 
   const handleLogout = () => {
     localStorage.removeItem('adminToken');
     localStorage.removeItem('adminUser');
-    navigate('/admin');
+    navigate('/admin/login');
   };
 
   return (

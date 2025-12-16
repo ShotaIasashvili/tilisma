@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import './Orders.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 interface OrderItem {
   id: number;
@@ -59,11 +59,17 @@ export function Orders() {
   const fetchOrders = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`${API_URL}/api/orders`);
+      const token = localStorage.getItem('adminToken');
+      const response = await fetch(`${API_URL}/api/admin/orders.php`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
       const data = await response.json();
-      setOrders(data);
+      setOrders(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error('Error fetching orders:', error);
+      setOrders([]);
     } finally {
       setLoading(false);
     }
@@ -79,8 +85,8 @@ export function Orders() {
   const updateOrderStatus = async (id: number, status: string) => {
     try {
       const token = localStorage.getItem('adminToken');
-      await fetch(`${API_URL}/api/admin/orders/${id}`, {
-        method: 'PATCH',
+      await fetch(`${API_URL}/api/admin/orders.php?id=${id}`, {
+        method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`
@@ -98,7 +104,7 @@ export function Orders() {
     
     try {
       const token = localStorage.getItem('adminToken');
-      await fetch(`${API_URL}/api/admin/orders/${id}`, {
+      await fetch(`${API_URL}/api/admin/orders.php?id=${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });
