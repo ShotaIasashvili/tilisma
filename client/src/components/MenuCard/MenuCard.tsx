@@ -3,6 +3,7 @@ import { Plus, AlertCircle } from 'lucide-react';
 import type { MenuItem } from '../../types';
 import { ALLERGENS } from '../../types';
 import { useCartStore } from '../../store/cartStore';
+import { useTranslation } from 'react-i18next';
 import './MenuCard.css';
 
 interface MenuCardProps {
@@ -12,6 +13,7 @@ interface MenuCardProps {
 
 export function MenuCard({ item, index }: MenuCardProps) {
   const addItem = useCartStore((state) => state.addItem);
+  const { t } = useTranslation();
 
   const getAllergenNames = (allergens: string) => {
     if (!allergens) return [];
@@ -29,16 +31,16 @@ export function MenuCard({ item, index }: MenuCardProps) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
-      transition={{ 
-        duration: 0.5, 
+      transition={{
+        duration: 0.5,
         delay: index * 0.05,
         ease: 'easeOut'
       }}
       whileHover={{ y: -8 }}
     >
       <div className="card-image-container">
-        <img 
-          src={item.image} 
+        <img
+          src={item.image}
           alt={item.name}
           className="card-image"
           loading="lazy"
@@ -70,14 +72,16 @@ export function MenuCard({ item, index }: MenuCardProps) {
         )}
 
         <div className="card-footer">
-          <span className="card-price">{item.price.toFixed(2)}€</span>
+          <span className="card-price">
+            {item.price > 0 ? `${item.price.toFixed(2)}€` : t('cart.ask')}
+          </span>
           <motion.button
             className="card-add-btn"
             onClick={() => addItem(item)}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            Pridať
+            {t('cart.add')}
           </motion.button>
         </div>
       </div>

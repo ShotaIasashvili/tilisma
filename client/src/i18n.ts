@@ -1,0 +1,293 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+
+const resources = {
+    sk: {
+        translation: {
+            nav: {
+                menu: 'Menu',
+                wine: 'Víno',
+                contact: 'Kontakt',
+            },
+            hero: {
+                subtitle: 'Tradičná gruzínska reštaurácia',
+                title: 'Skutočná chuť Gruzínska v srdci Bratislavy',
+                cta: 'Pozrieť Menu',
+            },
+            menu: {
+                subtitle: 'Ochutnajte Gruzínsko',
+                title: 'Naše Menu',
+                search: 'Hľadať jedlo...',
+                noResults: 'Žiadne výsledky pre',
+                found: 'Nájdených',
+                item1: 'položka',
+                item2: 'položky',
+                item5: 'položiek',
+            },
+            drinks: {
+                subtitle: 'Nápoje',
+                title: 'Víno & Nápoje',
+                categories: {
+                    vino: 'Víno',
+                    pivo: 'Pivo',
+                    nealko: 'Nealko',
+                }
+            },
+            cart: {
+                title: 'Váš košík',
+                empty: 'Váš košík je prázdny',
+                checkout: 'Objednať cez WhatsApp',
+                total: 'Celkom',
+                add: 'Pridať',
+                ask: 'Informujte sa u obsluhy',
+            },
+            contact: {
+                title: 'Kde nás nájdete',
+                address: 'Adresa',
+                hours: 'Otváracie hodiny',
+                phone: 'Telefón',
+            },
+            admin: {
+                panel: 'Admin Panel',
+                dashboard: 'Dashboard',
+                orders: 'Objednávky',
+                menu: 'Menu',
+                categories: 'Kategórie',
+                viewSite: 'Zobraziť web',
+                logout: 'Odhlásiť sa',
+                login: 'Prihlásiť sa',
+                loggingIn: 'Prihlasujem...',
+                username: 'Používateľské meno',
+                password: 'Heslo',
+                backToSite: 'Späť na web',
+                invalidCredentials: 'Nesprávne prihlasovacie údaje',
+                connectionError: 'Chyba pripojenia k serveru',
+                totalOrders: 'Celkové objednávky',
+                todayOrders: 'Dnešné objednávky',
+                menuItems: 'Položiek v menu',
+                totalCategories: 'Kategórie',
+                addItem: 'Pridať položku',
+                editItem: 'Upraviť položku',
+                deleteItem: 'Vymazať položku',
+                save: 'Uložiť',
+                cancel: 'Zrušiť',
+                name: 'Názov',
+                description: 'Popis',
+                price: 'Cena',
+                weight: 'Hmotnosť',
+                allergens: 'Alergény',
+                image: 'Obrázok',
+                category: 'Kategória',
+                available: 'Dostupné',
+                unavailable: 'Nedostupné',
+                actions: 'Akcie',
+                noOrders: 'Žiadne objednávky',
+                orderStatus: 'Stav objednávky',
+                pending: 'Čakajúca',
+                confirmed: 'Potvrdená',
+                preparing: 'Pripravuje sa',
+                ready: 'Pripravené',
+                completed: 'Dokončená',
+                cancelled: 'Zrušená',
+            }
+        }
+    },
+    en: {
+        translation: {
+            nav: {
+                menu: 'Menu',
+                wine: 'Wine',
+                contact: 'Contact',
+            },
+            hero: {
+                subtitle: 'Traditional Georgian Restaurant',
+                title: 'The True Taste of Georgia in the Heart of Bratislava',
+                cta: 'View Menu',
+            },
+            menu: {
+                subtitle: 'Taste Georgia',
+                title: 'Our Menu',
+                search: 'Search food...',
+                noResults: 'No results for',
+                found: 'Found',
+                item1: 'item',
+                item2: 'items',
+                item5: 'items',
+            },
+            drinks: {
+                subtitle: 'Drinks',
+                title: 'Wine & Drinks',
+                categories: {
+                    vino: 'Wine',
+                    pivo: 'Beer',
+                    nealko: 'Non-alcoholic',
+                }
+            },
+            cart: {
+                title: 'Your Cart',
+                empty: 'Your cart is empty',
+                checkout: 'Order via WhatsApp',
+                total: 'Total',
+                add: 'Add',
+                ask: 'Ask waiter',
+            },
+            contact: {
+                title: 'Find Us',
+                address: 'Address',
+                hours: 'Opening Hours',
+                phone: 'Phone',
+            },
+            admin: {
+                panel: 'Admin Panel',
+                dashboard: 'Dashboard',
+                orders: 'Orders',
+                menu: 'Menu',
+                categories: 'Categories',
+                viewSite: 'View Website',
+                logout: 'Logout',
+                login: 'Login',
+                loggingIn: 'Logging in...',
+                username: 'Username',
+                password: 'Password',
+                backToSite: 'Back to website',
+                invalidCredentials: 'Invalid credentials',
+                connectionError: 'Server connection error',
+                totalOrders: 'Total Orders',
+                todayOrders: 'Today\'s Orders',
+                menuItems: 'Menu Items',
+                totalCategories: 'Categories',
+                addItem: 'Add Item',
+                editItem: 'Edit Item',
+                deleteItem: 'Delete Item',
+                save: 'Save',
+                cancel: 'Cancel',
+                name: 'Name',
+                description: 'Description',
+                price: 'Price',
+                weight: 'Weight',
+                allergens: 'Allergens',
+                image: 'Image',
+                category: 'Category',
+                available: 'Available',
+                unavailable: 'Unavailable',
+                actions: 'Actions',
+                noOrders: 'No orders',
+                orderStatus: 'Order Status',
+                pending: 'Pending',
+                confirmed: 'Confirmed',
+                preparing: 'Preparing',
+                ready: 'Ready',
+                completed: 'Completed',
+                cancelled: 'Cancelled',
+            }
+        }
+    },
+    ka: {
+        translation: {
+            nav: {
+                menu: 'მენიუ',
+                wine: 'ღვინო',
+                contact: 'კონტაქტი',
+            },
+            hero: {
+                subtitle: 'ტრადიციული ქართული რესტორანი',
+                title: 'საქართველოს ნამდვილი გემო ბრატისლავას გულში',
+                cta: 'მენიუს ნახვა',
+            },
+            menu: {
+                subtitle: 'დააგემოვნეთ საქართველო',
+                title: 'ჩვენი მენიუ',
+                search: 'ძებნა...',
+                noResults: 'შედეგი ვერ მოიძებნა',
+                found: 'მოიძებნა',
+                item1: 'პროდუქტი',
+                item2: 'პროდუქტი',
+                item5: 'პროდუქტი',
+            },
+            drinks: {
+                subtitle: 'სასმელები',
+                title: 'ღვინო და სასმელები',
+                categories: {
+                    vino: 'ღვინო',
+                    pivo: 'ლუდი',
+                    nealko: 'უალკოჰოლო',
+                }
+            },
+            cart: {
+                title: 'თქვენი კალათა',
+                empty: 'კალათა ცარიელია',
+                checkout: 'შეკვეთა WhatsApp-ით',
+                total: 'ჯამი',
+                add: 'დამატება',
+                ask: 'ჰკითხეთ მიმტანს',
+            },
+            contact: {
+                title: 'სად გვიპოვოთ',
+                address: 'მისამართი',
+                hours: 'სამუშაო საათები',
+                phone: 'ტელეფონი',
+            },
+            admin: {
+                panel: 'ადმინ პანელი',
+                dashboard: 'მთავარი',
+                orders: 'შეკვეთები',
+                menu: 'მენიუ',
+                categories: 'კატეგორიები',
+                viewSite: 'საიტის ნახვა',
+                logout: 'გასვლა',
+                login: 'შესვლა',
+                loggingIn: 'შესვლა...',
+                username: 'მომხმარებელი',
+                password: 'პაროლი',
+                backToSite: 'საიტზე დაბრუნება',
+                invalidCredentials: 'არასწორი მონაცემები',
+                connectionError: 'სერვერთან კავშირის შეცდომა',
+                totalOrders: 'სულ შეკვეთები',
+                todayOrders: 'დღევანდელი შეკვეთები',
+                menuItems: 'მენიუს პროდუქტები',
+                totalCategories: 'კატეგორიები',
+                addItem: 'დამატება',
+                editItem: 'რედაქტირება',
+                deleteItem: 'წაშლა',
+                save: 'შენახვა',
+                cancel: 'გაუქმება',
+                name: 'სახელი',
+                description: 'აღწერა',
+                price: 'ფასი',
+                weight: 'წონა',
+                allergens: 'ალერგენები',
+                image: 'სურათი',
+                category: 'კატეგორია',
+                available: 'ხელმისაწვდომი',
+                unavailable: 'მიუწვდომელი',
+                actions: 'მოქმედებები',
+                noOrders: 'შეკვეთები არ არის',
+                orderStatus: 'შეკვეთის სტატუსი',
+                pending: 'მოლოდინში',
+                confirmed: 'დადასტურებული',
+                preparing: 'მზადდება',
+                ready: 'მზადაა',
+                completed: 'დასრულებული',
+                cancelled: 'გაუქმებული',
+            }
+        }
+    }
+};
+
+i18n
+    .use(LanguageDetector)
+    .use(initReactI18next)
+    .init({
+        resources,
+        fallbackLng: 'sk',
+        interpolation: {
+            escapeValue: false,
+        },
+        detection: {
+            order: ['querystring', 'cookie', 'localStorage', 'navigator', 'htmlTag'],
+            caches: ['localStorage', 'cookie'],
+        }
+    });
+
+export default i18n;

@@ -33,12 +33,16 @@ try {
             break;
             
         case 'POST':
-            $stmt = $pdo->prepare("INSERT INTO menu_items (category_id, name, description, weight, price, allergens, image, is_available) 
-                                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt = $pdo->prepare("INSERT INTO menu_items (category_id, name, name_en, name_ka, description, description_en, description_ka, weight, price, allergens, image, is_available) 
+                                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
             $stmt->execute([
                 $body['category_id'] ?? null,
                 $body['name'],
+                $body['name_en'] ?? '',
+                $body['name_ka'] ?? '',
                 $body['description'] ?? '',
+                $body['description_en'] ?? '',
+                $body['description_ka'] ?? '',
                 $body['weight'] ?? '',
                 $body['price'],
                 $body['allergens'] ?? '',
@@ -61,11 +65,15 @@ try {
                 exit();
             }
             
-            $stmt = $pdo->prepare("UPDATE menu_items SET category_id = ?, name = ?, description = ?, weight = ?, price = ?, allergens = ?, image = ?, is_available = ? WHERE id = ?");
+            $stmt = $pdo->prepare("UPDATE menu_items SET category_id = ?, name = ?, name_en = ?, name_ka = ?, description = ?, description_en = ?, description_ka = ?, weight = ?, price = ?, allergens = ?, image = ?, is_available = ? WHERE id = ?");
             $stmt->execute([
                 $body['category_id'] ?? null,
                 $body['name'],
+                $body['name_en'] ?? '',
+                $body['name_ka'] ?? '',
                 $body['description'] ?? '',
+                $body['description_en'] ?? '',
+                $body['description_ka'] ?? '',
                 $body['weight'] ?? '',
                 $body['price'],
                 $body['allergens'] ?? '',

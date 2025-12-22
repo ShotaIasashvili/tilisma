@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Clock, Instagram, Facebook, MessageCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import './Footer.css';
 
 export function Footer() {
+  const { t, i18n } = useTranslation();
   return (
     <footer id="contact" className="footer">
       <div className="footer-wave">
@@ -16,7 +18,7 @@ export function Footer() {
 
       <div className="footer-container">
         <div className="footer-top">
-          <motion.div 
+          <motion.div
             className="footer-brand"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -25,22 +27,22 @@ export function Footer() {
           >
             <img src="/logonew.jpeg" alt="Tilisma" className="footer-logo" />
             <h3>TILISMA</h3>
-            <p>Authentic Georgian Taste</p>
+            <p>{t('hero.subtitle')}</p>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             className="footer-info"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <h4>Kontakt</h4>
+            <h4>{t('nav.contact')}</h4>
             <div className="info-item">
               <MapPin size={20} />
               <div>
                 <span>Štefánikova trieda 3/5</span>
-                <span>949 01 Nitra, Slovakia</span>
+                <span>949 01 Nitra, {i18n.language === 'ka' ? 'სლოვაკეთი' : i18n.language === 'en' ? 'Slovakia' : 'Slovensko'}</span>
               </div>
             </div>
             <a href="tel:+421952438110" className="info-item">
@@ -49,23 +51,23 @@ export function Footer() {
             </a>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             className="footer-hours"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h4>Otváracie hodiny</h4>
+            <h4>{t('contact.hours')}</h4>
             <div className="hours-item">
               <Clock size={20} />
               <div>
-                <span>Každý deň: 12:00 - 22:00</span>
+                <span>{i18n.language === 'ka' ? 'ყოველ დღე: 12:00 - 22:00' : i18n.language === 'en' ? 'Every day: 12:00 - 22:00' : 'Každý deň: 12:00 - 22:00'}</span>
               </div>
             </div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             className="footer-social"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -109,13 +111,13 @@ export function Footer() {
         </div>
 
         <div className="footer-map">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d165.84213930028204!2d18.087914817676285!3d48.312962630191805!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sge!4v1765794815428!5m2!1sen!2sge" 
-            width="100%" 
-            height="300" 
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d165.84213930028204!2d18.087914817676285!3d48.312962630191805!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sge!4v1765794815428!5m2!1sen!2sge"
+            width="100%"
+            height="300"
             style={{ border: 0, borderRadius: '20px' }}
             allowFullScreen
-            loading="lazy" 
+            loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             title="Tilisma Location"
           />

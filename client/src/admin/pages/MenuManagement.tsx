@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { 
-  Search, 
-  Plus, 
-  Pencil, 
-  Trash2, 
+import { useTranslation } from 'react-i18next';
+import {
+  Search,
+  Plus,
+  Pencil,
+  Trash2,
   X,
   Save,
   Upload,
@@ -28,9 +29,13 @@ interface Category {
 interface MenuItem {
   id: number;
   name: string;
+  name_en?: string;
+  name_ka?: string;
   weight: string;
   price: number;
   description: string;
+  description_en?: string;
+  description_ka?: string;
   allergens: string;
   category_id: number;
   category_name?: string;
@@ -39,15 +44,20 @@ interface MenuItem {
 
 const emptyItem: Omit<MenuItem, 'id' | 'category_name'> = {
   name: '',
+  name_en: '',
+  name_ka: '',
   weight: '',
   price: 0,
   description: '',
+  description_en: '',
+  description_ka: '',
   allergens: '',
   category_id: 1,
   image: ''
 };
 
 export function MenuManagement() {
+  const { t: _t } = useTranslation();
   const [items, setItems] = useState<MenuItem[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,13 +83,13 @@ export function MenuManagement() {
           headers: { Authorization: `Bearer ${token}` }
         })
       ]);
-      
+
       const menuData = await menuRes.json();
       const catData = await catRes.json();
-      
+
       setItems(menuData);
       setCategories(catData);
-      
+
       // Expand all categories by default
       setExpandedCategories(new Set(catData.map((c: Category) => c.id)));
     } catch (error) {
@@ -97,7 +107,7 @@ export function MenuManagement() {
   const getItemsByCategory = (categoryId: number) => {
     return items.filter(item => {
       const matchesCategory = item.category_id === categoryId;
-      const matchesSearch = !search || 
+      const matchesSearch = !search ||
         item.name.toLowerCase().includes(search.toLowerCase()) ||
         item.description?.toLowerCase().includes(search.toLowerCase());
       return matchesCategory && matchesSearch;
@@ -180,10 +190,10 @@ export function MenuManagement() {
       });
 
       const data = await response.json();
-      
-      if (data.success && data.url) {
-        setFormData(prev => ({ ...prev, image: data.url }));
-        setImagePreview(data.url);
+
+      if (data.success && data.path) {
+        setFormData(prev => ({ ...prev, image: data.path }));
+        setImagePreview(data.path);
       } else {
         alert(data.error || 'Nepodarilo sa nahrať obrázok');
       }
@@ -215,7 +225,7 @@ export function MenuManagement() {
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
-    
+
     const file = e.dataTransfer.files?.[0];
     if (file && file.type.startsWith('image/')) {
       uploadImage(file);
@@ -249,13 +259,13 @@ export function MenuManagement() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     try {
       const token = localStorage.getItem('adminToken');
-      const url = editingItem 
+      const url = editingItem
         ? `${API_URL}/api/admin/menu.php?id=${editingItem.id}`
         : `${API_URL}/api/admin/menu.php`;
-      
+
       await fetch(url, {
         method: editingItem ? 'PUT' : 'POST',
         headers: {
@@ -264,7 +274,7 @@ export function MenuManagement() {
         },
         body: JSON.stringify(formData)
       });
-      
+
       fetchData();
       closeModal();
     } catch (error) {
@@ -274,7 +284,7 @@ export function MenuManagement() {
 
   const deleteItem = async (id: number) => {
     if (!confirm('Naozaj chcete vymazať túto položku?')) return;
-    
+
     try {
       const token = localStorage.getItem('adminToken');
       await fetch(`${API_URL}/api/admin/menu.php?id=${id}`, {
@@ -288,7 +298,7 @@ export function MenuManagement() {
   };
 
   // Check if any category has items matching search
-  const hasSearchResults = search ? 
+  const hasSearchResults = search ?
     categories.some(cat => getCategoryItemCount(cat.id) > 0) : true;
 
   return (
@@ -321,7 +331,7 @@ export function MenuManagement() {
             </button>
           )}
         </div>
-        
+
         <div className="toolbar-actions">
           <button className="toolbar-btn" onClick={expandAll}>
             Rozbaliť všetko
@@ -352,10 +362,10 @@ export function MenuManagement() {
             const categoryItems = getItemsByCategory(category.id);
             const isExpanded = expandedCategories.has(category.id);
             const itemCount = categoryItems.length;
-            
+
             // Skip empty categories when searching
             if (search && itemCount === 0) return null;
-            
+
             return (
               <div key={category.id} className={`category-section ${isExpanded ? 'expanded' : ''}`}>
                 <div className="category-header" onClick={() => toggleCategory(category.id)}>
@@ -371,7 +381,7 @@ export function MenuManagement() {
                     </div>
                   </div>
                   <div className="category-header-right">
-                    <button 
+                    <button
                       className="add-to-category-btn"
                       onClick={(e) => { e.stopPropagation(); openModal(undefined, category.id); }}
                     >
@@ -380,14 +390,14 @@ export function MenuManagement() {
                     </button>
                   </div>
                 </div>
-                
+
                 {isExpanded && (
                   <div className="category-items">
                     {itemCount === 0 ? (
                       <div className="category-empty">
                         <Package size={24} />
                         <span>Táto kategória je prázdna</span>
-                        <button 
+                        <button
                           className="add-first-btn"
                           onClick={() => openModal(undefined, category.id)}
                         >
@@ -401,7 +411,7 @@ export function MenuManagement() {
                           <div className="item-drag-handle">
                             <GripVertical size={16} />
                           </div>
-                          
+
                           <div className="item-image">
                             {item.image ? (
                               <img src={item.image} alt={item.name} />
@@ -411,7 +421,7 @@ export function MenuManagement() {
                               </div>
                             )}
                           </div>
-                          
+
                           <div className="item-details">
                             <div className="item-main">
                               <h4>{item.name}</h4>
@@ -429,21 +439,21 @@ export function MenuManagement() {
                               )}
                             </div>
                           </div>
-                          
+
                           <div className="item-price">
                             €{Number(item.price).toFixed(2)}
                           </div>
-                          
+
                           <div className="item-actions">
-                            <button 
-                              className="edit-btn" 
+                            <button
+                              className="edit-btn"
                               onClick={() => openModal(item)}
                               title="Upraviť"
                             >
                               <Pencil size={16} />
                             </button>
-                            <button 
-                              className="delete-btn" 
+                            <button
+                              className="delete-btn"
                               onClick={() => deleteItem(item.id)}
                               title="Vymazať"
                             >
@@ -540,7 +550,7 @@ export function MenuManagement() {
 
               <div className="form-group">
                 <label>Obrázok</label>
-                <div 
+                <div
                   className={`image-upload-area ${isDragging ? 'dragging' : ''} ${imagePreview ? 'has-image' : ''}`}
                   onDragOver={handleDragOver}
                   onDragLeave={handleDragLeave}
@@ -554,7 +564,7 @@ export function MenuManagement() {
                     onChange={handleFileSelect}
                     style={{ display: 'none' }}
                   />
-                  
+
                   {isUploading ? (
                     <div className="upload-loading">
                       <Loader2 className="spin" size={32} />
@@ -564,8 +574,8 @@ export function MenuManagement() {
                     <div className="image-preview">
                       <img src={imagePreview} alt="Preview" />
                       <div className="image-overlay">
-                        <button 
-                          type="button" 
+                        <button
+                          type="button"
                           className="remove-image-btn"
                           onClick={(e) => { e.stopPropagation(); removeImage(); }}
                         >
@@ -591,7 +601,7 @@ export function MenuManagement() {
                     </div>
                   )}
                 </div>
-                
+
                 <div className="url-input-wrapper">
                   <span className="url-label">alebo zadajte URL:</span>
                   <input

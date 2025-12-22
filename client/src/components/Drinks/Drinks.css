@@ -1,21 +1,20 @@
 .drinks-section {
   position: relative;
-  padding: 6rem 2rem;
+  padding: 8rem 2rem;
   background: 
+    linear-gradient(rgba(10, 46, 48, 0.4), rgba(10, 46, 48, 0.4)),
     url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1920&h=1080&fit=crop') 
     center/cover no-repeat fixed;
   min-height: 100vh;
+  box-shadow: inset 0 0 100px rgba(0,0,0,0.5);
 }
 
 .drinks-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 46, 48, 0.95) 0%,
-    rgba(10, 46, 48, 0.9) 50%,
-    rgba(10, 46, 48, 0.95) 100%
-  );
+  background: 
+    radial-gradient(circle at center, rgba(10, 46, 48, 0.8) 0%, rgba(10, 46, 48, 0.98) 100%),
+    url('https://www.transparenttextures.com/patterns/dark-matter.png'); /* Subtle texture */
 }
 
 .drinks-container {

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import './Hero.css';
 
 // Generate particle data outside of render
@@ -18,7 +19,8 @@ const generateParticles = (count: number) => {
 
 export function Hero() {
   const particles = useMemo(() => generateParticles(20), []);
-  
+  const { t } = useTranslation();
+
   const scrollToMenu = () => {
     const element = document.getElementById('menu');
     if (element) {
@@ -34,11 +36,11 @@ export function Hero() {
           <motion.div
             key={particle.id}
             className="particle"
-            initial={{ 
+            initial={{
               opacity: 0,
               y: particle.initialY
             }}
-            animate={{ 
+            animate={{
               opacity: [0, 0.5, 0],
               y: [particle.animateY, -100]
             }}
@@ -55,26 +57,26 @@ export function Hero() {
           />
         ))}
       </div>
-      
+
       <div className="hero-content">
         <motion.div
           className="hero-logo-container"
           initial={{ scale: 0, rotate: -180 }}
           animate={{ scale: 1, rotate: 0 }}
-          transition={{ 
+          transition={{
             type: 'spring',
             duration: 1.2,
             bounce: 0.4
           }}
         >
-          <img 
-            src="/logonew.jpeg" 
-            alt="Tilisma Logo" 
+          <img
+            src="/logonew.jpeg"
+            alt="Tilisma Logo"
             className="hero-logo"
           />
-          <motion.div 
+          <motion.div
             className="logo-glow"
-            animate={{ 
+            animate={{
               scale: [1, 1.2, 1],
               opacity: [0.5, 0.8, 0.5]
             }}
@@ -92,7 +94,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.8 }}
         >
-          <span className="title-georgian">Gruzínska Kuchyňa</span>
+          <span className="title-georgian">{t('hero.subtitle')}</span>
           <span className="title-name">TILISMA</span>
         </motion.h1>
 
@@ -102,7 +104,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.8 }}
         >
-          Authentic Georgian Taste in the heart of Nitra
+          {t('hero.title')}
         </motion.p>
 
         <motion.div
@@ -117,7 +119,7 @@ export function Hero() {
             whileHover={{ scale: 1.05, boxShadow: '0 10px 40px rgba(227, 198, 137, 0.4)' }}
             whileTap={{ scale: 0.95 }}
           >
-            Prezrieť Menu
+            {t('hero.cta')}
           </motion.button>
           <motion.a
             href="https://wa.me/421952438110"
@@ -132,7 +134,7 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <motion.div 
+      <motion.div
         className="scroll-indicator"
         onClick={scrollToMenu}
         initial={{ opacity: 0 }}

@@ -6,25 +6,25 @@
   /* Primary Colors */
   --primary-dark: #0A2E30;
   --primary-dark-lighter: #0d3a3c;
-  
+
   /* Accent Colors */
   --gold: #E3C689;
   --gold-light: #D4B483;
-  
+
   /* Neutral Colors */
   --cream: #F9F8F4;
   --white: #FFFFFF;
-  
+
   /* Typography */
   --font-heading: 'Playfair Display', serif;
   --font-body: 'Lato', sans-serif;
-  
+
   /* Shadows */
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.1);
   --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.15);
   --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.2);
   --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.3);
-  
+
   /* Transitions */
   --transition-fast: 150ms ease;
   --transition-base: 300ms ease;
@@ -61,7 +61,12 @@ body {
 }
 
 /* Typography Base */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   font-weight: 600;
   line-height: 1.2;
@@ -89,7 +94,8 @@ button {
   background: none;
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
@@ -124,3 +130,15 @@ ul, ol {
   }
 }
 
+.loading-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--primary-dark);
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  letter-spacing: 2px;
+}

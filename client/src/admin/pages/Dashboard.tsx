@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { 
-  ShoppingBag, 
-  TrendingUp, 
-  Clock, 
+import { useTranslation } from 'react-i18next';
+import {
+  ShoppingBag,
+  TrendingUp,
+  Clock,
   DollarSign,
   UtensilsCrossed,
   RefreshCw
@@ -22,6 +23,7 @@ interface Stats {
 export function Dashboard() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
+  const { t } = useTranslation();
 
   const fetchStats = async () => {
     setLoading(true);
@@ -47,12 +49,12 @@ export function Dashboard() {
     <div className="dashboard">
       <div className="dashboard-header">
         <div>
-          <h1>Dashboard</h1>
-          <p>Vitajte v admin paneli Tilisma Restaurant</p>
+          <h1>{t('admin.dashboard')}</h1>
+          <p>{t('admin.panel')} - Tilisma Restaurant</p>
         </div>
         <button className="refresh-btn" onClick={fetchStats} disabled={loading}>
           <RefreshCw size={18} className={loading ? 'spinning' : ''} />
-          Obnoviť
+          {t('admin.dashboard')}
         </button>
       </div>
 
@@ -63,7 +65,7 @@ export function Dashboard() {
           </div>
           <div className="stat-info">
             <span className="stat-value">{stats?.totalOrders || 0}</span>
-            <span className="stat-label">Celkové objednávky</span>
+            <span className="stat-label">{t('admin.totalOrders')}</span>
           </div>
         </div>
 
@@ -73,7 +75,7 @@ export function Dashboard() {
           </div>
           <div className="stat-info">
             <span className="stat-value">{stats?.pendingOrders || 0}</span>
-            <span className="stat-label">Čakajúce</span>
+            <span className="stat-label">{t('admin.pending')}</span>
           </div>
         </div>
 
@@ -83,7 +85,7 @@ export function Dashboard() {
           </div>
           <div className="stat-info">
             <span className="stat-value">{stats?.todayOrders || 0}</span>
-            <span className="stat-label">Dnes</span>
+            <span className="stat-label">{t('admin.todayOrders')}</span>
           </div>
         </div>
 
@@ -93,7 +95,7 @@ export function Dashboard() {
           </div>
           <div className="stat-info">
             <span className="stat-value">€{(stats?.totalRevenue || 0).toFixed(2)}</span>
-            <span className="stat-label">Celkové tržby</span>
+            <span className="stat-label">{t('cart.total')}</span>
           </div>
         </div>
 
@@ -103,21 +105,21 @@ export function Dashboard() {
           </div>
           <div className="stat-info">
             <span className="stat-value">{stats?.menuItems || 0}</span>
-            <span className="stat-label">Položky v menu</span>
+            <span className="stat-label">{t('admin.menuItems')}</span>
           </div>
         </div>
       </div>
 
       <div className="quick-actions">
-        <h2>Rýchle akcie</h2>
+        <h2>{t('admin.actions') || 'Quick Actions'}</h2>
         <div className="actions-grid">
           <a href="/admin/orders" className="action-card">
             <ShoppingBag size={32} />
-            <span>Spravovať objednávky</span>
+            <span>{t('admin.orders')}</span>
           </a>
           <a href="/admin/menu" className="action-card">
             <UtensilsCrossed size={32} />
-            <span>Upraviť menu</span>
+            <span>{t('admin.menu')}</span>
           </a>
         </div>
       </div>

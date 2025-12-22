@@ -7,6 +7,29 @@
   padding: 2rem;
 }
 
+.lang-switcher {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(227, 198, 137, 0.1);
+  border: 1px solid rgba(227, 198, 137, 0.3);
+  padding: 0.5rem 0.75rem;
+  border-radius: 25px;
+  color: #E3C689;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lang-switcher:hover {
+  background: rgba(227, 198, 137, 0.2);
+  border-color: #E3C689;
+}
+
 .login-container {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(227, 198, 137, 0.2);

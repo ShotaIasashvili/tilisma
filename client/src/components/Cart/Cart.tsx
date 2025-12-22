@@ -1,18 +1,20 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
 import { useCartStore } from '../../store/cartStore';
+import { useTranslation } from 'react-i18next';
 import './Cart.css';
 
 export function Cart() {
-  const { 
-    items, 
-    isOpen, 
-    toggleCart, 
-    removeItem, 
-    updateQuantity, 
+  const {
+    items,
+    isOpen,
+    toggleCart,
+    removeItem,
+    updateQuantity,
     getTotal,
     openCheckout
   } = useCartStore();
+  const { t } = useTranslation();
 
   const total = getTotal();
 
@@ -37,7 +39,7 @@ export function Cart() {
             <div className="cart-header">
               <h2>
                 <ShoppingBag size={24} />
-                Košík
+                {t('cart.title')}
               </h2>
               <motion.button
                 className="cart-close"
@@ -51,13 +53,13 @@ export function Cart() {
 
             <div className="cart-content">
               {items.length === 0 ? (
-                <motion.div 
+                <motion.div
                   className="cart-empty"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                 >
                   <ShoppingBag size={64} />
-                  <p>Váš košík je prázdny</p>
+                  <p>{t('cart.empty')}</p>
                   <span>Pridajte položky z menu</span>
                 </motion.div>
               ) : (
@@ -72,8 +74,8 @@ export function Cart() {
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: -50 }}
                       >
-                        <img 
-                          src={item.image} 
+                        <img
+                          src={item.image}
                           alt={item.name}
                           className="cart-item-image"
                         />
@@ -118,7 +120,7 @@ export function Cart() {
             {items.length > 0 && (
               <div className="cart-footer">
                 <div className="cart-total">
-                  <span>Celkom</span>
+                  <span>{t('cart.total')}</span>
                   <span className="total-price">{total.toFixed(2)}€</span>
                 </div>
                 <motion.button
@@ -127,7 +129,7 @@ export function Cart() {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  Objednať
+                  {t('cart.checkout')}
                 </motion.button>
               </div>
             )}

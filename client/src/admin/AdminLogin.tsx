@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, User, Eye, EyeOff } from 'lucide-react';
+import { Lock, User, Eye, EyeOff, Languages } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import './AdminLogin.css';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
@@ -12,6 +13,14 @@ export function AdminLogin() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
+
+  const toggleLanguage = () => {
+    const langs = ['sk', 'en', 'ka'];
+    const currentIdx = langs.indexOf(i18n.language.split('-')[0]);
+    const nextLang = langs[(currentIdx + 1) % langs.length];
+    i18n.changeLanguage(nextLang);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,10 +41,10 @@ export function AdminLogin() {
         localStorage.setItem('adminUser', data.username);
         navigate('/admin/dashboard');
       } else {
-        setError(data.error || 'Nesprávne prihlasovacie údaje');
+        setError(data.error || t('admin.invalidCredentials'));
       }
     } catch {
-      setError('Chyba pripojenia k serveru');
+      setError(t('admin.connectionError'));
     } finally {
       setLoading(false);
     }
@@ -44,9 +53,14 @@ export function AdminLogin() {
   return (
     <div className="admin-login">
       <div className="login-container">
+        <button className="lang-switcher" onClick={toggleLanguage} title="Change Language">
+          <Languages size={18} />
+          <span>{i18n.language.split('-')[0].toUpperCase()}</span>
+        </button>
+
         <div className="login-header">
           <img src="/logonew.jpeg" alt="Tilisma" className="login-logo" />
-          <h1>Admin Panel</h1>
+          <h1>{t('admin.panel')}</h1>
           <p>Tilisma Restaurant</p>
         </div>
 
@@ -56,7 +70,7 @@ export function AdminLogin() {
           <div className="form-group">
             <label htmlFor="username">
               <User size={18} />
-              Používateľské meno
+              {t('admin.username')}
             </label>
             <input
               type="text"
@@ -71,7 +85,7 @@ export function AdminLogin() {
           <div className="form-group">
             <label htmlFor="password">
               <Lock size={18} />
-              Heslo
+              {t('admin.password')}
             </label>
             <div className="password-input">
               <input
@@ -93,11 +107,11 @@ export function AdminLogin() {
           </div>
 
           <button type="submit" className="login-button" disabled={loading}>
-            {loading ? 'Prihlasujem...' : 'Prihlásiť sa'}
+            {loading ? t('admin.loggingIn') : t('admin.login')}
           </button>
         </form>
 
-        <a href="/" className="back-link">← Späť na web</a>
+        <a href="/" className="back-link">← {t('admin.backToSite')}</a>
       </div>
     </div>
   );

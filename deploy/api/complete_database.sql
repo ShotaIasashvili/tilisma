@@ -99,7 +99,7 @@ INSERT INTO menu_items (category_id, name, description, weight, price, allergens
 (2, 'Lobiani', 'fazuľa', '500gr', 11.00, '1, 3, 6', '/images/lobiani.jpg'),
 (2, 'Kubdari', 'Hovädzie mäso, korenie', '400gr', 13.00, '1, 7, 12', '/images/kubdari.jpg'),
 (2, 'Lístkové Chačapuri', 'Kyselina citrónová, maslo', '400gr', 12.00, '1, 7', '/images/listkove-khachapuri.jpg'),
-(2, 'Čibureki', 'hovädzie mäso, bravčové mäso, cibuľa, paprika, koriander', '300gr', 10.00, '1, 9', '/images/chibureki.jpg');
+(2, 'Čibureki', 'hovädzie mäso, bravčové mäso, cibuľa, paprika, koriander', '300gr', 0.00, '1, 9', '/images/chibureki.jpg');
 
 -- ŠALÁTY (category_id = 3)
 INSERT INTO menu_items (category_id, name, description, weight, price, allergens, image) VALUES

@@ -3,16 +3,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Wine, Beer, Coffee } from 'lucide-react';
 import { MenuCard } from '../MenuCard/MenuCard';
 import { menuData } from '../../data/menu';
+import { useTranslation } from 'react-i18next';
 import './Drinks.css';
-
-const drinkCategories = [
-  { slug: 'vino', name: 'Víno', icon: Wine },
-  { slug: 'pivo', name: 'Pivo', icon: Beer },
-  { slug: 'nealko', name: 'Nealko', icon: Coffee }
-];
 
 export function Drinks() {
   const [activeCategory, setActiveCategory] = useState('vino');
+  const { t } = useTranslation();
+
+  const drinkCategories = [
+    { slug: 'vino', name: t('drinks.categories.vino'), icon: Wine },
+    { slug: 'pivo', name: t('drinks.categories.pivo'), icon: Beer },
+    { slug: 'nealko', name: t('drinks.categories.nealko'), icon: Coffee }
+  ];
 
   const filteredItems = menuData.filter(
     item => item.category_slug === activeCategory
@@ -30,8 +32,8 @@ export function Drinks() {
           transition={{ duration: 0.6 }}
         >
           <img src="/winelogo.png" alt="Wine" className="wine-logo" />
-          <span className="section-subtitle">Nápoje</span>
-          <h2 className="section-title drinks-title">Víno & Nápoje</h2>
+          <span className="section-subtitle">{t('drinks.subtitle')}</span>
+          <h2 className="section-title drinks-title">{t('drinks.title')}</h2>
           <div className="section-divider">
             <span></span>
             <Wine className="divider-wine-icon" />

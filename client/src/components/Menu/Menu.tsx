@@ -3,25 +3,27 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { MenuCard } from '../MenuCard/MenuCard';
 import { menuData, categories } from '../../data/menu';
+import { useTranslation } from 'react-i18next';
 import './Menu.css';
 
 export function Menu() {
   const [activeCategory, setActiveCategory] = useState('pizza');
   const [searchQuery, setSearchQuery] = useState('');
+  const { t } = useTranslation();
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const categoryRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(true);
 
-  const foodCategories = categories.filter(c => 
+  const foodCategories = categories.filter(c =>
     !['vino', 'pivo', 'nealko'].includes(c.slug)
   );
 
   // Live search filtering with debounce effect built into useMemo
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return [];
-    
+
     const query = searchQuery.toLowerCase().trim();
     return menuData.filter(item => {
       const nameMatch = item.name.toLowerCase().includes(query);
@@ -35,8 +37,8 @@ export function Menu() {
 
   const isSearching = searchQuery.trim().length > 0;
 
-  const filteredItems = isSearching 
-    ? searchResults 
+  const filteredItems = isSearching
+    ? searchResults
     : menuData.filter(item => item.category_slug === activeCategory);
 
   const handleScroll = () => {
@@ -93,8 +95,8 @@ export function Menu() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-subtitle">Ochutnajte Gruzínsko</span>
-          <h2 className="section-title">Naše Menu</h2>
+          <span className="section-subtitle">{t('menu.subtitle')}</span>
+          <h2 className="section-title">{t('menu.title')}</h2>
           <div className="section-divider">
             <span></span>
             <img src="/logonew.jpeg" alt="" className="divider-icon" />
@@ -103,7 +105,7 @@ export function Menu() {
         </motion.div>
 
         {/* Live Search */}
-        <motion.div 
+        <motion.div
           className={`menu-search ${isSearchFocused ? 'focused' : ''}`}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -116,7 +118,7 @@ export function Menu() {
               ref={searchInputRef}
               type="text"
               className="search-input"
-              placeholder="Hľadať jedlo... (Ctrl+K)"
+              placeholder={`${t('menu.search')} (Ctrl+K)`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onFocus={() => setIsSearchFocused(true)}
@@ -138,15 +140,19 @@ export function Menu() {
             </AnimatePresence>
           </div>
           {isSearching && (
-            <motion.div 
+            <motion.div
               className="search-results-info"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >
               {searchResults.length === 0 ? (
-                <span>Žiadne výsledky pre "{searchQuery}"</span>
+                <span>{t('menu.noResults')} "{searchQuery}"</span>
               ) : (
-                <span>Nájdených {searchResults.length} {searchResults.length === 1 ? 'položka' : searchResults.length < 5 ? 'položky' : 'položiek'}</span>
+                <span>{t('menu.found')} {searchResults.length} {
+                  searchResults.length === 1 ? t('menu.item1') :
+                    searchResults.length < 5 ? t('menu.item2') :
+                      t('menu.item5')
+                }</span>
               )}
             </motion.div>
           )}
@@ -155,7 +161,7 @@ export function Menu() {
         {/* Category Navigation - Hidden when searching */}
         <AnimatePresence>
           {!isSearching && (
-            <motion.div 
+            <motion.div
               className="category-nav-wrapper"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
@@ -176,8 +182,8 @@ export function Menu() {
                 )}
               </AnimatePresence>
 
-              <div 
-                className="category-nav" 
+              <div
+                className="category-nav"
                 ref={categoryRef}
                 onScroll={handleScroll}
               >
