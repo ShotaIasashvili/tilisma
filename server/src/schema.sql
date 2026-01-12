@@ -4,6 +4,8 @@
 CREATE TABLE IF NOT EXISTS categories (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
+  name_en VARCHAR(100),
+  name_ka VARCHAR(100),
   slug VARCHAR(100) NOT NULL UNIQUE,
   sort_order INT DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -14,7 +16,11 @@ CREATE TABLE IF NOT EXISTS menu_items (
   id INT AUTO_INCREMENT PRIMARY KEY,
   category_id INT,
   name VARCHAR(200) NOT NULL,
+  name_en VARCHAR(200),
+  name_ka VARCHAR(200),
   description TEXT,
+  description_en TEXT,
+  description_ka TEXT,
   weight VARCHAR(50),
   price DECIMAL(10,2) NOT NULL,
   allergens VARCHAR(100),

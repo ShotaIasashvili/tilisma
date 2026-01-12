@@ -26,9 +26,11 @@ try {
         case 'POST':
             $slug = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $body['name']));
             
-            $stmt = $pdo->prepare("INSERT INTO categories (name, slug, sort_order) VALUES (?, ?, ?)");
+            $stmt = $pdo->prepare("INSERT INTO categories (name, name_en, name_ka, slug, sort_order) VALUES (?, ?, ?, ?, ?)");
             $stmt->execute([
                 $body['name'],
+                $body['name_en'] ?? '',
+                $body['name_ka'] ?? '',
                 $slug,
                 $body['sort_order'] ?? 0
             ]);
@@ -50,9 +52,11 @@ try {
             
             $slug = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $body['name']));
             
-            $stmt = $pdo->prepare("UPDATE categories SET name = ?, slug = ?, sort_order = ? WHERE id = ?");
+            $stmt = $pdo->prepare("UPDATE categories SET name = ?, name_en = ?, name_ka = ?, slug = ?, sort_order = ? WHERE id = ?");
             $stmt->execute([
                 $body['name'],
+                $body['name_en'] ?? '',
+                $body['name_ka'] ?? '',
                 $slug,
                 $body['sort_order'] ?? 0,
                 $id

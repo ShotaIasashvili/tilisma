@@ -1,22 +1,45 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Wine, Beer, Coffee } from 'lucide-react';
 import { MenuCard } from '../MenuCard/MenuCard';
-import { menuData } from '../../data/menu';
+import { menuData as staticMenuData, categories as staticCategories, fetchMenu, fetchCategories } from '../../data/menu';
+import type { MenuItem, Category } from '../../types';
 import { useTranslation } from 'react-i18next';
 import './Drinks.css';
 
 export function Drinks() {
   const [activeCategory, setActiveCategory] = useState('vino');
-  const { t } = useTranslation();
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(staticMenuData);
+  const [categories, setCategories] = useState<Category[]>(staticCategories);
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language;
 
-  const drinkCategories = [
-    { slug: 'vino', name: t('drinks.categories.vino'), icon: Wine },
-    { slug: 'pivo', name: t('drinks.categories.pivo'), icon: Beer },
-    { slug: 'nealko', name: t('drinks.categories.nealko'), icon: Coffee }
-  ];
+  const drinkCategories = categories.filter(c =>
+    ['vino', 'pivo', 'nealko'].includes(c.slug)
+  );
 
-  const filteredItems = menuData.filter(
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const [menuData, catData] = await Promise.all([
+          fetchMenu(),
+          fetchCategories()
+        ]);
+
+        if (menuData && menuData.length > 0) {
+          setMenuItems(menuData);
+        }
+        if (catData && catData.length > 0) {
+          setCategories(catData);
+        }
+      } catch (error) {
+        console.error('Error loading drinks data:', error);
+      }
+    };
+    loadData();
+  }, []);
+
+  const filteredItems = menuItems.filter(
     item => item.category_slug === activeCategory
   );
 
@@ -43,7 +66,15 @@ export function Drinks() {
 
         <div className="drinks-category-nav">
           {drinkCategories.map((category) => {
-            const Icon = category.icon;
+            const displayName = currentLang === 'en' && category.name_en ? category.name_en :
+              currentLang === 'ka' && category.name_ka ? category.name_ka :
+                category.name;
+
+            // Map slug to icon
+            const Icon = category.slug === 'vino' ? Wine :
+              category.slug === 'pivo' ? Beer :
+                category.slug === 'nealko' ? Coffee : Wine;
+
             return (
               <motion.button
                 key={category.slug}
@@ -53,7 +84,7 @@ export function Drinks() {
                 whileTap={{ scale: 0.95 }}
               >
                 <Icon size={24} />
-                <span>{category.name}</span>
+                <span>{displayName}</span>
               </motion.button>
             );
           })}

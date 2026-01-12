@@ -129,13 +129,16 @@ INSERT INTO menu_items (category_id, name, description, weight, price, allergens
 -- Nealko (category_id = 12)
 (12, 'Coca-cola zero', 'Coca-cola zero', '0.2l RGB', 2.80, '', '/images/coca-cola-zero.jpg'),
 (12, 'Coca-cola zero', 'Coca-cola zero', '0.33l CAN', 2.80, '', '/images/coca-cola-zero.jpg'),
+(12, 'Coca-cola zero', 'Coca-cola zero', '0.33l RGB', 2.80, '', '/images/coca-cola-zero.jpg'),
 (12, 'Coca-cola', 'Coca-cola', '0.33l CAN', 2.80, '', '/images/coca-cola.jpg'),
 (12, 'Coca-cola', 'Coca-cola', '0.33l RGB', 2.80, '', '/images/coca-cola.jpg'),
 (12, 'Coca-cola', 'Coca-cola', '0.5l PET', 2.80, '', '/images/coca-cola.jpg'),
+(12, 'Coca-cola zero', 'Coca-cola zero', '0.5l PET', 2.80, '', '/images/coca-cola-zero.jpg'),
 (12, 'Voda natura sport', 'Minerálna voda', '0.75l', 2.80, '', '/images/water.jpg'),
 (12, 'Fanta pomaranč', 'Fanta pomaranč', '0.2l RGB', 2.80, '', '/images/fanta.jpg'),
 (12, 'Fanta pomaranč', 'Fanta pomaranč', '0.33l CAN', 2.80, '', '/images/fanta.jpg'),
 (12, 'Fanta pomaranč', 'Fanta pomaranč', '0.33l RGB', 2.00, '', '/images/fanta.jpg'),
 (12, 'Fanta orange zero', 'Fanta orange zero', '0.5l PET', 3.00, '', '/images/fanta-zero.jpg'),
+(12, 'Fanta pomaranč', 'Fanta pomaranč', '0.5l PET', 3.90, '', '/images/fanta.jpg'),
 (12, 'Monster monarch', 'Energy drink', '0.5l', 3.90, '', '/images/monster.jpg'),
 (12, 'Sprite', 'Sprite', '0.33l RGB', 2.80, '', '/images/sprite.jpg');

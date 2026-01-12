@@ -279,3 +279,33 @@
   transform: translateY(-1px);
   box-shadow: 0 5px 20px rgba(227, 198, 137, 0.3);
 }
+
+/* Language Tabs/Groups in Modal */
+.language-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(227, 198, 137, 0.15);
+}
+
+.language-group {
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px solid rgba(227, 198, 137, 0.1);
+}
+
+.language-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #E3C689;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.translation-group {
+  border-left: 3px solid #E3C689;
+}

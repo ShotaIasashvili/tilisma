@@ -13,7 +13,16 @@ interface MenuCardProps {
 
 export function MenuCard({ item, index }: MenuCardProps) {
   const addItem = useCartStore((state) => state.addItem);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language;
+
+  const displayName = currentLang === 'en' && item.name_en ? item.name_en :
+    currentLang === 'ka' && item.name_ka ? item.name_ka :
+      item.name;
+
+  const displayDescription = currentLang === 'en' && item.description_en ? item.description_en :
+    currentLang === 'ka' && item.description_ka ? item.description_ka :
+      item.description;
 
   const getAllergenNames = (allergens: string) => {
     if (!allergens) return [];
@@ -41,7 +50,7 @@ export function MenuCard({ item, index }: MenuCardProps) {
       <div className="card-image-container">
         <img
           src={item.image}
-          alt={item.name}
+          alt={displayName}
           className="card-image"
           loading="lazy"
         />
@@ -58,11 +67,11 @@ export function MenuCard({ item, index }: MenuCardProps) {
 
       <div className="card-content">
         <div className="card-header">
-          <h3 className="card-title">{item.name}</h3>
+          <h3 className="card-title">{displayName}</h3>
           {item.weight && <span className="card-weight">{item.weight}</span>}
         </div>
 
-        <p className="card-description">{item.description}</p>
+        <p className="card-description">{displayDescription}</p>
 
         {allergenList.length > 0 && (
           <div className="card-allergens">

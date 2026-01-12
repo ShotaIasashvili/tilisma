@@ -1,25 +1,29 @@
 import { useState, useEffect } from 'react';
-import { 
-  Plus, 
-  Pencil, 
-  Trash2, 
+import {
+  Plus,
+  Pencil,
+  Trash2,
   X,
   Save,
   GripVertical
 } from 'lucide-react';
 import './Categories.css';
 
-const API_URL = import.meta.env.VITE_API_URL || '';
+const API_URL = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api` : '';
 
 interface Category {
   id: number;
   name: string;
+  name_en?: string;
+  name_ka?: string;
   slug: string;
   sort_order: number;
 }
 
 const emptyCategory: Omit<Category, 'id'> = {
   name: '',
+  name_en: '',
+  name_ka: '',
   slug: '',
   sort_order: 99
 };
@@ -65,6 +69,8 @@ export function Categories() {
       setEditingCategory(category);
       setFormData({
         name: category.name,
+        name_en: category.name_en || '',
+        name_ka: category.name_ka || '',
         slug: category.slug,
         sort_order: category.sort_order
       });
@@ -91,13 +97,13 @@ export function Categories() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     try {
       const token = localStorage.getItem('adminToken');
-      const url = editingCategory 
+      const url = editingCategory
         ? `${API_URL}/api/admin/categories.php?id=${editingCategory.id}`
         : `${API_URL}/api/admin/categories.php`;
-      
+
       await fetch(url, {
         method: editingCategory ? 'PUT' : 'POST',
         headers: {
@@ -106,7 +112,7 @@ export function Categories() {
         },
         body: JSON.stringify(formData)
       });
-      
+
       fetchCategories();
       closeModal();
     } catch (error) {
@@ -116,7 +122,7 @@ export function Categories() {
 
   const deleteCategory = async (id: number) => {
     if (!confirm('Naozaj chcete vymazať túto kategóriu? Položky v tejto kategórii môžu byť ovplyvnené.')) return;
-    
+
     try {
       const token = localStorage.getItem('adminToken');
       await fetch(`${API_URL}/api/admin/categories.php?id=${id}`, {
@@ -184,15 +190,46 @@ export function Categories() {
             </div>
 
             <form onSubmit={handleSubmit} className="modal-form">
-              <div className="form-group">
-                <label>Názov kategórie</label>
-                <input
-                  type="text"
-                  value={formData.name}
-                  onChange={(e) => handleNameChange(e.target.value)}
-                  placeholder="napr. Hlavné jedlá"
-                  required
-                />
+              <div className="language-tabs">
+                <div className="language-group">
+                  <h3 className="language-title">Slovenčina (Default)</h3>
+                  <div className="form-group">
+                    <label>Názov kategórie</label>
+                    <input
+                      type="text"
+                      value={formData.name}
+                      onChange={(e) => handleNameChange(e.target.value)}
+                      placeholder="napr. Hlavné jedlá"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="language-group translation-group">
+                  <h3 className="language-title">English</h3>
+                  <div className="form-group">
+                    <label>Name (English)</label>
+                    <input
+                      type="text"
+                      value={formData.name_en}
+                      onChange={(e) => setFormData({ ...formData, name_en: e.target.value })}
+                      placeholder="e.g. Main Dishes"
+                    />
+                  </div>
+                </div>
+
+                <div className="language-group translation-group">
+                  <h3 className="language-title">ქართული (Georgian)</h3>
+                  <div className="form-group">
+                    <label>სახელი (Georgian)</label>
+                    <input
+                      type="text"
+                      value={formData.name_ka}
+                      onChange={(e) => setFormData({ ...formData, name_ka: e.target.value })}
+                      placeholder="მაგ. მთავარი კერძები"
+                    />
+                  </div>
+                </div>
               </div>
 
               <div className="form-group">

@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import './MenuManagement.css';
 
-const API_URL = import.meta.env.VITE_API_URL || '';
+const API_URL = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api` : '';
 
 interface Category {
   id: number;
@@ -146,9 +146,13 @@ export function MenuManagement() {
       setEditingItem(item);
       setFormData({
         name: item.name,
+        name_en: item.name_en || '',
+        name_ka: item.name_ka || '',
         weight: item.weight,
         price: item.price,
         description: item.description,
+        description_en: item.description_en || '',
+        description_ka: item.description_ka || '',
         allergens: item.allergens,
         category_id: item.category_id,
         image: item.image || ''
@@ -482,16 +486,74 @@ export function MenuManagement() {
             </div>
 
             <form onSubmit={handleSubmit} className="modal-form">
-              <div className="form-row">
-                <div className="form-group">
-                  <label>Názov</label>
-                  <input
-                    type="text"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    required
-                  />
+              <div className="language-tabs">
+                <div className="language-group">
+                  <h3 className="language-title">Slovenčina (Default)</h3>
+                  <div className="form-group">
+                    <label>Názov</label>
+                    <input
+                      type="text"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Popis</label>
+                    <textarea
+                      value={formData.description}
+                      onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                      rows={2}
+                    />
+                  </div>
                 </div>
+
+                <div className="language-group translation-group">
+                  <h3 className="language-title">English</h3>
+                  <div className="form-group">
+                    <label>Name (English)</label>
+                    <input
+                      type="text"
+                      value={formData.name_en}
+                      onChange={(e) => setFormData({ ...formData, name_en: e.target.value })}
+                      placeholder="English name"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Description (English)</label>
+                    <textarea
+                      value={formData.description_en}
+                      onChange={(e) => setFormData({ ...formData, description_en: e.target.value })}
+                      rows={2}
+                      placeholder="English description"
+                    />
+                  </div>
+                </div>
+
+                <div className="language-group translation-group">
+                  <h3 className="language-title">ქართული (Georgian)</h3>
+                  <div className="form-group">
+                    <label>სახელი (Georgian)</label>
+                    <input
+                      type="text"
+                      value={formData.name_ka}
+                      onChange={(e) => setFormData({ ...formData, name_ka: e.target.value })}
+                      placeholder="ქართული სახელი"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>აღწერა (Georgian)</label>
+                    <textarea
+                      value={formData.description_ka}
+                      onChange={(e) => setFormData({ ...formData, description_ka: e.target.value })}
+                      rows={2}
+                      placeholder="ქართული აღწერა"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="form-row">
                 <div className="form-group">
                   <label>Kategória</label>
                   <select
@@ -503,6 +565,15 @@ export function MenuManagement() {
                       <option key={cat.id} value={cat.id}>{cat.name}</option>
                     ))}
                   </select>
+                </div>
+                <div className="form-group">
+                  <label>Alergény</label>
+                  <input
+                    type="text"
+                    value={formData.allergens}
+                    onChange={(e) => setFormData({ ...formData, allergens: e.target.value })}
+                    placeholder="napr. 1, 3, 7"
+                  />
                 </div>
               </div>
 
@@ -527,25 +598,6 @@ export function MenuManagement() {
                     required
                   />
                 </div>
-              </div>
-
-              <div className="form-group">
-                <label>Popis</label>
-                <textarea
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  rows={3}
-                />
-              </div>
-
-              <div className="form-group">
-                <label>Alergény</label>
-                <input
-                  type="text"
-                  value={formData.allergens}
-                  onChange={(e) => setFormData({ ...formData, allergens: e.target.value })}
-                  placeholder="napr. 1, 3, 7"
-                />
               </div>
 
               <div className="form-group">

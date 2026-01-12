@@ -1,7 +1,11 @@
 export interface MenuItem {
   id: number;
   name: string;
+  name_en?: string;
+  name_ka?: string;
   description: string;
+  description_en?: string;
+  description_ka?: string;
   weight: string;
   price: number;
   allergens: string;
@@ -12,6 +16,8 @@ export interface MenuItem {
 export interface Category {
   id: number;
   name: string;
+  name_en?: string;
+  name_ka?: string;
   slug: string;
   sort_order: number;
 }

@@ -143,6 +143,18 @@ function validateCategory(data) {
 app.use(cors());
 app.use(express.json());
 
+// Redirect .php requests to non-php routes for compatibility with PHP endpoints
+app.use((req, res, next) => {
+  if (req.url.endsWith('.php')) {
+    req.url = req.url.replace('.php', '');
+  }
+  // Also handle cases like .php?id=1
+  if (req.url.includes('.php?')) {
+    req.url = req.url.replace('.php?', '?');
+  }
+  next();
+});
+
 // Auth middleware
 const authenticateToken = (req, res, next) => {
   const authHeader = req.headers['authorization'];
@@ -356,7 +368,7 @@ app.delete('/api/admin/upload', authenticateToken, async (req, res) => {
 // Create menu item (admin) with validation
 app.post('/api/admin/menu', authenticateToken, async (req, res) => {
   try {
-    const { name, weight, price, description, allergens, category_id, image } = req.body;
+    const { name, name_en, name_ka, weight, price, description, description_en, description_ka, allergens, category_id, image } = req.body;
 
     // Validate input
     const errors = validateMenuItem(req.body);
@@ -365,8 +377,8 @@ app.post('/api/admin/menu', authenticateToken, async (req, res) => {
     }
 
     const [result] = await pool.query(
-      'INSERT INTO menu_items (name, weight, price, description, allergens, category_id, image) VALUES (?, ?, ?, ?, ?, ?, ?)',
-      [name.trim(), weight || '', price, description || '', allergens || '', category_id, image || '']
+      'INSERT INTO menu_items (name, name_en, name_ka, weight, price, description, description_en, description_ka, allergens, category_id, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [name.trim(), name_en || '', name_ka || '', weight || '', price, description || '', description_en || '', description_ka || '', allergens || '', category_id, image || '']
     );
 
     res.json({ success: true, id: result.insertId });
@@ -379,12 +391,12 @@ app.post('/api/admin/menu', authenticateToken, async (req, res) => {
 // Update menu item (admin)
 app.put('/api/admin/menu/:id', authenticateToken, async (req, res) => {
   try {
-    const { name, weight, price, description, allergens, category_id, image } = req.body;
+    const { name, name_en, name_ka, weight, price, description, description_en, description_ka, allergens, category_id, image } = req.body;
     const { id } = req.params;
 
     await pool.query(
-      'UPDATE menu_items SET name = ?, weight = ?, price = ?, description = ?, allergens = ?, category_id = ?, image = ? WHERE id = ?',
-      [name, weight, price, description, allergens, category_id, image || '', id]
+      'UPDATE menu_items SET name = ?, name_en = ?, name_ka = ?, weight = ?, price = ?, description = ?, description_en = ?, description_ka = ?, allergens = ?, category_id = ?, image = ? WHERE id = ?',
+      [name, name_en || '', name_ka || '', weight, price, description, description_en || '', description_ka || '', allergens, category_id, image || '', id]
     );
 
     res.json({ success: true });
@@ -419,7 +431,7 @@ app.get('/api/admin/categories', authenticateToken, async (req, res) => {
 // Create category (admin) with validation
 app.post('/api/admin/categories', authenticateToken, async (req, res) => {
   try {
-    const { name, slug, sort_order } = req.body;
+    const { name, name_en, name_ka, slug, sort_order } = req.body;
 
     // Validate input
     const errors = validateCategory(req.body);
@@ -434,8 +446,8 @@ app.post('/api/admin/categories', authenticateToken, async (req, res) => {
     }
 
     const [result] = await pool.query(
-      'INSERT INTO categories (name, slug, sort_order) VALUES (?, ?, ?)',
-      [name.trim(), slug.toLowerCase(), sort_order || 99]
+      'INSERT INTO categories (name, name_en, name_ka, slug, sort_order) VALUES (?, ?, ?, ?, ?)',
+      [name.trim(), name_en || '', name_ka || '', slug.toLowerCase(), sort_order || 99]
     );
 
     res.json({ success: true, id: result.insertId });
@@ -448,12 +460,12 @@ app.post('/api/admin/categories', authenticateToken, async (req, res) => {
 // Update category (admin)
 app.put('/api/admin/categories/:id', authenticateToken, async (req, res) => {
   try {
-    const { name, slug, sort_order } = req.body;
+    const { name, name_en, name_ka, slug, sort_order } = req.body;
     const { id } = req.params;
 
     await pool.query(
-      'UPDATE categories SET name = ?, slug = ?, sort_order = ? WHERE id = ?',
-      [name, slug, sort_order, id]
+      'UPDATE categories SET name = ?, name_en = ?, name_ka = ?, slug = ?, sort_order = ? WHERE id = ?',
+      [name, name_en || '', name_ka || '', slug, sort_order, id]
     );
 
     res.json({ success: true });
