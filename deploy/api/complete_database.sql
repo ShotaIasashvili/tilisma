@@ -143,14 +143,14 @@ INSERT INTO menu_items (category_id, name, description, weight, price, allergens
 
 -- GRILL (category_id = 8)
 INSERT INTO menu_items (category_id, name, description, weight, price, allergens, image) VALUES
-(8, 'Grilované bravčové mäso', 'bravčové mäso', '350gr', 15.00, '3', '/images/grilovane-bravcove.jpg'),
-(8, 'Grilované kuracie mäso', 'Kuracie filé, majonéza, tomato', '300gr', 13.00, '3', '/images/grilovane-kuracie.jpg'),
-(8, 'Grilované Bravčové rebrá', 'Bravčové rebrá', '400gr', 16.00, '', '/images/bravcove-rebra.jpg'),
-(8, 'Miešaný kebab', 'hovädzie mäso, bravčové mäso, cibuľa, koriander', '300gr', 12.00, '1, 9', '/images/miesany-kebab.jpg');
+(8, 'Grilované bravčové mäso', 'bravčové mäso', '350gr', 15.00, '3', '/images/gril-bravcove.jpg'),
+(8, 'Grilované kuracie mäso', 'Kuracie filé, majonéza, tomato', '300gr', 13.00, '3', '/images/gril-kuracie.jpg'),
+(8, 'Grilované Bravčové rebrá', 'Bravčové rebrá', '400gr', 16.00, '', '/images/gril-rebra.jpg'),
+(8, 'Miešaný kebab', 'hovädzie mäso, bravčové mäso, cibuľa, koriander', '300gr', 12.00, '1, 9', '/images/kebab.jpg');
 
 -- KHINKALY (category_id = 9)
 INSERT INTO menu_items (category_id, name, description, weight, price, allergens, image) VALUES
-(9, 'Zmiešané khinkali', 'hovädzie mäso, bravčové mäso, cibuľa, paprika, koriander', '1ks', 2.00, '1, 9', '/images/khinkali-mix.jpg'),
+(9, 'Zmiešané khinkali', 'hovädzie mäso, bravčové mäso, cibuľa, paprika, koriander', '1ks', 2.00, '1, 9', '/images/khinkali-mixed.jpg'),
 (9, 'Khinkali hovädzie mäso', 'Hovädzie mäso, cibuľa, paprika, koriander', '1ks', 2.00, '1, 9', '/images/khinkali-hovadzie.jpg'),
 (9, 'Khinkali mtiuluri', 'hovädzie mäso, bravčové mäso, cibuľa, paprika', '1ks', 2.00, '1, 9', '/images/khinkali-mtiuluri.jpg'),
 (9, 'Syrové khinkali', 'syr', '1ks', 2.00, '1, 3, 9', '/images/khinkali-syr.jpg');
