@@ -73,19 +73,19 @@ CREATE TABLE admin_users (
 -- INSERT CATEGORIES
 -- =====================================================
 
-INSERT INTO categories (name, slug, sort_order) VALUES
-('Pizza', 'pizza', 1),
-('Cesto', 'cesto', 2),
-('Šaláty', 'salaty', 3),
-('Teplé jedlá', 'teple-jedla', 4),
-('Hlavné jedlá', 'hlavne-jedla', 5),
-('Prílohy', 'prilohy', 6),
-('Polievky', 'polievky', 7),
-('Grill', 'grill', 8),
-('Khinkaly', 'khinkaly', 9),
-('Víno', 'vino', 10),
-('Pivo', 'pivo', 11),
-('Nealko', 'nealko', 12);
+INSERT INTO categories (name, name_en, name_ka, slug, sort_order) VALUES
+('Pizza', 'Pizza', 'პიცა', 'pizza', 1),
+('Cesto', 'Dough Dishes', 'ცომეული', 'cesto', 2),
+('Šaláty', 'Salads', 'სალათები', 'salaty', 3),
+('Teplé jedlá', 'Hot Dishes', 'ცხელი კერძები', 'teple-jedla', 4),
+('Hlavné jedlá', 'Main Dishes', 'მთავარი კერძები', 'hlavne-jedla', 5),
+('Prílohy', 'Side Dishes', 'დამატებები', 'prilohy', 6),
+('Polievky', 'Soups', 'სუპები', 'polievky', 7),
+('Grill', 'Grill', 'გრილზე', 'grill', 8),
+('Khinkaly', 'Khinkali', 'ხინკალი', 'khinkaly', 9),
+('Víno', 'Wine', 'ღვინო', 'vino', 10),
+('Pivo', 'Beer', 'ლუდი', 'pivo', 11),
+('Nealko', 'Soft Drinks', 'უალკოჰოლო', 'nealko', 12);
 
 -- =====================================================
 -- INSERT MENU ITEMS
